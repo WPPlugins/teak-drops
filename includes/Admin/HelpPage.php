@@ -1,6 +1,6 @@
 <?php
 /**
- * Teak Drops → Help.
+ * TeakDrops → Help.
  *
  * WooCommerce version of the Shopify app's Help & Documentation page.
  *
@@ -19,7 +19,7 @@ final class HelpPage {
 	const SLUG = 'teak-drops-help';
 
 	public static function register( string $parent ) {
-		add_submenu_page( $parent, __( 'Teak Drops Help', 'teak-drops' ), __( 'Help', 'teak-drops' ), Menu::CAPABILITY, self::SLUG, array( __CLASS__, 'render' ) );
+		add_submenu_page( $parent, __( 'TeakDrops Help', 'teak-drops' ), __( 'Help', 'teak-drops' ), Menu::CAPABILITY, self::SLUG, array( __CLASS__, 'render' ) );
 	}
 
 	public static function render() {
@@ -43,7 +43,7 @@ final class HelpPage {
 		self::section(
 			__( 'Nightly sync', 'teak-drops' ),
 			array(
-				__( 'Every night Teak Drops pushes updated stock levels, prices and new catalog products to this store. Products removed from the Teak Drops catalog are set to draft (or moved to the trash, if you chose that on the Products page).', 'teak-drops' ),
+				__( 'Every night TeakDrops pushes updated stock levels, prices and new catalog products to this store. Products removed from the TeakDrops catalog are set to draft (or moved to the trash, if you chose that on the Products page).', 'teak-drops' ),
 				__( 'Images download in the background a few at a time so your server isn\'t overloaded. Products can show without images for a while after a large sync. The Products page shows the queue.', 'teak-drops' ),
 				__( 'Background jobs run through WP-Cron, which only fires when the site gets visits. On low-traffic sites, set up a real system cron job that calls wp-cron.php every few minutes.', 'teak-drops' ),
 			)
@@ -52,9 +52,9 @@ final class HelpPage {
 		self::section(
 			__( 'Sync settings', 'teak-drops' ),
 			array(
-				__( 'For products, categories and tags you choose which fields Teak Drops keeps updated. For example, untick Description on the Products page if you want to write your own descriptions, and later syncs won\'t overwrite them.', 'teak-drops' ),
+				__( 'For products, categories and tags you choose which fields TeakDrops keeps updated. For example, untick Description on the Products page if you want to write your own descriptions, and later syncs won\'t overwrite them.', 'teak-drops' ),
 				__( 'These settings only apply to products that already exist in your store. A product created for the first time always gets all of its data.', 'teak-drops' ),
-				__( 'Teak Drops collections are synced as WooCommerce product tags.', 'teak-drops' ),
+				__( 'TeakDrops collections are synced as WooCommerce product tags.', 'teak-drops' ),
 			)
 		);
 
@@ -63,19 +63,19 @@ final class HelpPage {
 		self::section(
 			__( 'Products are identified by SKU', 'teak-drops' ),
 			array(
-				__( 'Every Teak Drops product has a SKU starting with IA-. Don\'t change these SKUs: syncing and order forwarding depend on them. Don\'t give your own products SKUs that start with IA- either.', 'teak-drops' ),
-				__( 'If your store already has a product with the same SKU, Teak Drops updates that product instead of creating a duplicate.', 'teak-drops' ),
+				__( 'Every TeakDrops product has a SKU starting with IA-. Don\'t change these SKUs: syncing and order forwarding depend on them. Don\'t give your own products SKUs that start with IA- either.', 'teak-drops' ),
+				__( 'If your store already has a product with the same SKU, TeakDrops updates that product instead of creating a duplicate.', 'teak-drops' ),
 			)
 		);
 
 		self::section(
 			__( 'Orders and shipping', 'teak-drops' ),
 			array(
-				__( 'When an order containing Teak Drops products is paid (status Processing), it is sent to Teak Drops automatically. Only the Teak Drops items are sent.', 'teak-drops' ),
-				__( 'When Teak Drops ships, the order is marked Completed, a note with the tracking number is added, and the tracking shows in the customer\'s account and the completed-order email.', 'teak-drops' ),
+				__( 'When an order containing TeakDrops products is paid (status Processing), it is sent to TeakDrops automatically. Only the TeakDrops items are sent.', 'teak-drops' ),
+				__( 'When TeakDrops ships, the order is marked Completed, a note with the tracking number is added, and the tracking shows in the customer\'s account and the completed-order email.', 'teak-drops' ),
 				sprintf(
 					/* translators: %s: link to the Orders page */
-					__( 'If an order didn\'t go through, use Resend on the %s, or the "Resend order to Teak Drops" action on the order screen. Resending never creates a duplicate order.', 'teak-drops' ),
+					__( 'If an order didn\'t go through, use Resend on the %s, or the "Resend order to TeakDrops" action on the order screen. Resending never creates a duplicate order.', 'teak-drops' ),
 					self::link( OrdersPage::SLUG, __( 'Orders page', 'teak-drops' ) )
 				),
 			)
@@ -86,7 +86,7 @@ final class HelpPage {
 			array(
 				sprintf(
 					/* translators: %s: link to the Connection page */
-					__( 'If the site address changes, or the site is copied to staging, Teak Drops pauses syncing and order forwarding on that copy so orders aren\'t sent twice. Confirm what happened on the %s to resume.', 'teak-drops' ),
+					__( 'If the site address changes, or the site is copied to staging, TeakDrops pauses syncing and order forwarding on that copy so orders aren\'t sent twice. Confirm what happened on the %s to resume.', 'teak-drops' ),
 					self::link( Connection::ADMIN_PAGE, __( 'Connection page', 'teak-drops' ) )
 				),
 			)
@@ -101,12 +101,12 @@ final class HelpPage {
 		echo '<p>' . wp_kses(
 			sprintf(
 				/* translators: %s: link to Sync Products */
-				__( 'On %s you choose whether specs, materials and features go into the product description or are shown separately. If you show them separately, place them with these blocks or shortcodes. They only show on Teak Drops products, and hide themselves when a product has nothing for that section.', 'teak-drops' ),
+				__( 'On %s you choose whether specs, materials and features go into the product description or are shown separately. If you show them separately, place them with these blocks or shortcodes. They only show on TeakDrops products, and hide themselves when a product has nothing for that section.', 'teak-drops' ),
 				self::link( ProductsPage::SLUG, __( 'Sync Products', 'teak-drops' ) )
 			),
 			array( 'a' => array( 'href' => array() ) )
 		) . '</p>';
-		echo '<p>' . esc_html__( 'Block themes: open Appearance > Editor > Templates > Single Product and add the blocks from the Teak Drops category, or insert the "Teak Drops product details" pattern. Classic themes and page builders: use the shortcodes. Every shortcode also takes product_id="123" to show another product.', 'teak-drops' ) . '</p>';
+		echo '<p>' . esc_html__( 'Block themes: open Appearance > Editor > Templates > Single Product and add the blocks from the TeakDrops category, or insert the "TeakDrops product details" pattern. Classic themes and page builders: use the shortcodes. Every shortcode also takes product_id="123" to show another product.', 'teak-drops' ) . '</p>';
 		if ( current_user_can( 'edit_theme_options' ) && wp_is_block_theme() ) {
 			echo '<p><a class="button" href="' . esc_url( admin_url( 'site-editor.php?postType=wp_template&postId=' . rawurlencode( 'woocommerce/woocommerce//single-product' ) . '&canvas=edit' ) ) . '">' . esc_html__( 'Edit the Single Product template', 'teak-drops' ) . '</a></p>';
 		}

@@ -1,6 +1,6 @@
 <?php
 /**
- * Minimal HS256 JWT encoder for signing requests to the Teak Drops backend.
+ * Minimal HS256 JWT encoder for signing requests to the TeakDrops backend.
  * (Kept in-house to avoid version clashes with other plugins bundling php-jwt.)
  *
  * @package Teak_Drops

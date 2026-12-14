@@ -1,6 +1,6 @@
-/* Teak Drops product details blocks and shortcodes. Port of the Shopify teakdrops-pdp
+/* TeakDrops product details blocks and shortcodes. Port of the Shopify teakdrops-pdp
    extension stylesheet (itself a port of the BigCommerce theme). Fonts and text colour come
-   from the theme; only the Teak Drops accents are set here. */
+   from the theme; only the TeakDrops accents are set here. */
 
 .td-block {
   --td-stripe-1: #F4F3F1;

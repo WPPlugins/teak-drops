@@ -1,9 +1,9 @@
 <?php
 /**
- * Teak Drops → Reports.
+ * TeakDrops → Reports.
  *
- * CSV of this store's orders that contain Teak Drops products, one row per
- * Teak Drops line item. Built locally from WooCommerce orders (HPOS-safe CRUD
+ * CSV of this store's orders that contain TeakDrops products, one row per
+ * TeakDrops line item. Built locally from WooCommerce orders (HPOS-safe CRUD
  * only), so no order data leaves the site for this.
  *
  * @package Teak_Drops
@@ -27,7 +27,7 @@ final class ReportsPage {
 	}
 
 	public static function register( string $parent ) {
-		add_submenu_page( $parent, __( 'Teak Drops Reports', 'teak-drops' ), __( 'Reports', 'teak-drops' ), Menu::CAPABILITY, self::SLUG, array( __CLASS__, 'render' ) );
+		add_submenu_page( $parent, __( 'TeakDrops Reports', 'teak-drops' ), __( 'Reports', 'teak-drops' ), Menu::CAPABILITY, self::SLUG, array( __CLASS__, 'render' ) );
 	}
 
 	public static function render() {
@@ -38,8 +38,8 @@ final class ReportsPage {
 		$start = wp_date( 'Y-m-d', strtotime( '-30 days' ) );
 
 		echo '<div class="wrap ob-td"><h1>' . esc_html__( 'Reports', 'teak-drops' ) . '</h1>';
-		echo '<div class="ob-td-card"><h2>' . esc_html__( 'Teak Drops order report', 'teak-drops' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Download a CSV of every order in the date range that contains Teak Drops products. Each Teak Drops line item is one row.', 'teak-drops' ) . '</p>';
+		echo '<div class="ob-td-card"><h2>' . esc_html__( 'TeakDrops order report', 'teak-drops' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Download a CSV of every order in the date range that contains TeakDrops products. Each TeakDrops line item is one row.', 'teak-drops' ) . '</p>';
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />';
@@ -73,7 +73,7 @@ final class ReportsPage {
 
 		$rows = self::rows( $start, $end );
 		if ( ! $rows ) {
-			Notices::flash( __( 'No orders with Teak Drops products in that date range.', 'teak-drops' ), 'warning' );
+			Notices::flash( __( 'No orders with TeakDrops products in that date range.', 'teak-drops' ), 'warning' );
 			wp_safe_redirect( Menu::page_url( self::SLUG ) );
 			exit;
 		}

@@ -1,7 +1,7 @@
 <?php
 /**
- * Uninstall: tell Teak Drops the store is gone (best effort), revoke the
- * WooCommerce API keys granted to Teak Drops, and delete plugin options.
+ * Uninstall: tell TeakDrops the store is gone (best effort), revoke the
+ * WooCommerce API keys granted to TeakDrops, and delete plugin options.
  * Imported products are left in place.
  *
  * @package Teak_Drops

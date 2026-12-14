@@ -1,6 +1,6 @@
 <?php
 /**
- * Verifies signed requests from the Teak Drops backend to this site.
+ * Verifies signed requests from the TeakDrops backend to this site.
  *
  * Headers: X-TD-Timestamp (unix seconds), X-TD-Signature =
  * base64( HMAC-SHA256( site_secret, "{timestamp}.{raw body}" ) ).

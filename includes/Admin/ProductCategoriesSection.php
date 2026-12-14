@@ -2,7 +2,7 @@
 /**
  * Products to Sync → category tree (shown instead of the product table in category mode).
  *
- * Teak Drops category tree from the backend. Checked categories are this
+ * TeakDrops category tree from the backend. Checked categories are this
  * site's productSyncCategories, used when "Which products" = selected
  * categories. Checking a category checks its subcategories; unchecking a
  * subcategory leaves the parent checked. A product syncs when one of its most

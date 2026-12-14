@@ -1,6 +1,6 @@
 <?php
 /**
- * Teak Drops → Sync Products.
+ * TeakDrops → Sync Products.
  *
  * Triggers the backend push (all, or one SKU), stores the per-site product
  * toggles in the backend, and holds the local media worker settings.
@@ -27,7 +27,7 @@ final class ProductsPage {
 			'description'        => array( __( 'Overwrite description', 'teak-drops' ), true ),
 			'weight'             => array( __( 'Overwrite weight', 'teak-drops' ), true ),
 			'inventory_level'    => array( __( 'Overwrite stock', 'teak-drops' ), true ),
-			'teakdrops_template' => array( __( 'Use the Teak Drops single-product template', 'teak-drops' ), false ),
+			'teakdrops_template' => array( __( 'Use the TeakDrops single-product template', 'teak-drops' ), false ),
 		);
 	}
 
@@ -43,7 +43,7 @@ final class ProductsPage {
 			),
 			'blocks'      => array(
 				__( 'Show them as separate blocks on the product page', 'teak-drops' ),
-				__( 'The description is just the overview. Add the Teak Drops blocks to your single product template in the Site Editor, or use the [teakdrops_details] shortcode (or one shortcode per section) in classic themes and page builders.', 'teak-drops' ),
+				__( 'The description is just the overview. Add the TeakDrops blocks to your single product template in the Site Editor, or use the [teakdrops_details] shortcode (or one shortcode per section) in classic themes and page builders.', 'teak-drops' ),
 			),
 		);
 	}
@@ -128,7 +128,7 @@ final class ProductsPage {
 		}
 		$mode = isset( $product['syncProducts'] ) && in_array( $product['syncProducts'], array( 'select', 'category' ), true ) ? $product['syncProducts'] : 'all';
 		echo '<h3>' . esc_html__( 'Which products', 'teak-drops' ) . '</h3>';
-		printf( '<p><label><input type="radio" name="syncProducts" value="all" %s /> %s</label></p>', checked( $mode, 'all', false ), esc_html__( 'All Teak Drops products', 'teak-drops' ) );
+		printf( '<p><label><input type="radio" name="syncProducts" value="all" %s /> %s</label></p>', checked( $mode, 'all', false ), esc_html__( 'All TeakDrops products', 'teak-drops' ) );
 		printf(
 			'<p><label><input type="radio" name="syncProducts" value="select" %s /> %s</label> <a href="%s">%s</a></p>',
 			checked( $mode, 'select', false ),
@@ -144,7 +144,7 @@ final class ProductsPage {
 			esc_html__( 'Choose categories', 'teak-drops' )
 		);
 		$delete = isset( $product['delete_action'] ) && 'trash' === $product['delete_action'] ? 'trash' : 'draft';
-		echo '<h3>' . esc_html__( 'When Teak Drops discontinues a product', 'teak-drops' ) . '</h3>';
+		echo '<h3>' . esc_html__( 'When TeakDrops discontinues a product', 'teak-drops' ) . '</h3>';
 		echo '<p><select name="delete_action">';
 		printf( '<option value="draft" %s>%s</option>', selected( $delete, 'draft', false ), esc_html__( 'Set it to Draft (default)', 'teak-drops' ) );
 		printf( '<option value="trash" %s>%s</option>', selected( $delete, 'trash', false ), esc_html__( 'Move it to the Trash', 'teak-drops' ) );

@@ -1,4 +1,4 @@
-// Fade-in for Teak Drops storefront images (Details::img()).
+// Fade-in for TeakDrops storefront images (Details::img()).
 // Images are visible by default; the hidden-until-loaded state only applies once
 // this script adds the `td-js` class, so visitors without JavaScript still see them.
 (function () {

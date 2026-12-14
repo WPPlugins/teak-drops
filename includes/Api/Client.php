@@ -1,6 +1,6 @@
 <?php
 /**
- * HTTP client for the Teak Drops backend.
+ * HTTP client for the TeakDrops backend.
  *
  * Every signed request carries a fresh 5-minute JWT signed with the site
  * secret, plus X-TD-Platform / X-TD-Site headers. The secret never leaves PHP.
@@ -49,7 +49,7 @@ final class Client {
 			$site_id = Options::site_id();
 			$secret  = Options::secret();
 			if ( '' === $site_id || '' === $secret ) {
-				return new WP_Error( 'not_connected', __( 'This site is not connected to Teak Drops.', 'teak-drops' ) );
+				return new WP_Error( 'not_connected', __( 'This site is not connected to TeakDrops.', 'teak-drops' ) );
 			}
 
 			$now                      = time();
@@ -92,7 +92,7 @@ final class Client {
 			return new WP_Error(
 				'server_unreachable',
 				/* translators: %s: error message */
-				sprintf( __( 'Could not reach Teak Drops: %s', 'teak-drops' ), $response->get_error_message() )
+				sprintf( __( 'Could not reach TeakDrops: %s', 'teak-drops' ), $response->get_error_message() )
 			);
 		}
 
@@ -106,7 +106,7 @@ final class Client {
 			$message = isset( $data['message'] )
 				? (string) $data['message']
 				/* translators: %d: HTTP status code */
-				: sprintf( __( 'Teak Drops returned HTTP %d.', 'teak-drops' ), $code );
+				: sprintf( __( 'TeakDrops returned HTTP %d.', 'teak-drops' ), $code );
 			if ( ! empty( $data['detail'] ) && is_string( $data['detail'] ) ) {
 				$message .= ' (' . $data['detail'] . ')';
 			}

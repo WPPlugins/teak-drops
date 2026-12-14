@@ -1,9 +1,9 @@
 <?php
 /**
- * Teak Drops → Products to Sync.
+ * TeakDrops → Products to Sync.
  *
  * Category mode: category tree (ProductCategoriesSection).
- * Otherwise: paginated Teak Drops catalog with bulk add/remove to this
+ * Otherwise: paginated TeakDrops catalog with bulk add/remove to this
  * site's productSyncList (used when "Which products" = selected).
  *
  * @package Teak_Drops

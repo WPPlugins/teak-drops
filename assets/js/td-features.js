@@ -1,4 +1,4 @@
-// Dots for the Teak Drops Features scroll-snap slideshow (port of the Shopify td-features.js).
+// Dots for the TeakDrops Features scroll-snap slideshow (port of the Shopify td-features.js).
 // The slideshow scrolls without this; the dots only show position and jump between pages.
 (() => {
   const init = (block) => {

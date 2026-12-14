@@ -28,15 +28,15 @@ final class Details {
 	public static function sections(): array {
 		return array(
 			'availability' => array(
-				'title'    => __( 'Teak Drops Availability', 'teak-drops' ),
-				'desc'     => __( 'Backorder message for out-of-stock Teak Drops products. Hidden otherwise.', 'teak-drops' ),
+				'title'    => __( 'TeakDrops Availability', 'teak-drops' ),
+				'desc'     => __( 'Backorder message for out-of-stock TeakDrops products. Hidden otherwise.', 'teak-drops' ),
 				'settings' => array(
 					'background' => array( 'color', '#F4F3F1' ),
 					'accent'     => array( 'color', '#383633' ),
 				),
 			),
 			'specs'        => array(
-				'title'    => __( 'Teak Drops Specs', 'teak-drops' ),
+				'title'    => __( 'TeakDrops Specs', 'teak-drops' ),
 				'desc'     => __( 'Lifestyle text, specification table and spec drawing.', 'teak-drops' ),
 				'settings' => array(
 					'heading'        => array( 'string', __( 'Specifications', 'teak-drops' ) ),
@@ -49,7 +49,7 @@ final class Details {
 				),
 			),
 			'materials'    => array(
-				'title'    => __( 'Teak Drops Materials', 'teak-drops' ),
+				'title'    => __( 'TeakDrops Materials', 'teak-drops' ),
 				'desc'     => __( 'Materials & care for the product.', 'teak-drops' ),
 				'settings' => array(
 					'heading'            => array( 'string', __( 'Materials & Care', 'teak-drops' ) ),
@@ -60,7 +60,7 @@ final class Details {
 				),
 			),
 			'features'     => array(
-				'title'    => __( 'Teak Drops Features', 'teak-drops' ),
+				'title'    => __( 'TeakDrops Features', 'teak-drops' ),
 				'desc'     => __( 'Product features image slideshow.', 'teak-drops' ),
 				'settings' => array(
 					'heading'        => array( 'string', __( 'Product Features', 'teak-drops' ) ),
@@ -71,7 +71,7 @@ final class Details {
 				),
 			),
 			'technical'    => array(
-				'title'    => __( 'Teak Drops Technical', 'teak-drops' ),
+				'title'    => __( 'TeakDrops Technical', 'teak-drops' ),
 				'desc'     => __( 'Technical feature shots, image and text rows.', 'teak-drops' ),
 				'settings' => array(
 					'alternate' => array( 'boolean', true ),
@@ -290,7 +290,7 @@ final class Details {
 
 	/**
 	 * Explicit id → global product → queried post. In the editor preview (REST
-	 * block renderer) without a product, the newest Teak Drops product stands in
+	 * block renderer) without a product, the newest TeakDrops product stands in
 	 * so the template editor isn't empty.
 	 */
 	public static function product( int $product_id = 0 ) {

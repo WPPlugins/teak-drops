@@ -1,7 +1,7 @@
 <?php
 /**
- * Order-side integration: "Resend order to Teak Drops" order action, and
- * Teak Drops shipments (written by the backend to _teakdrops_shipments) shown
+ * Order-side integration: "Resend order to TeakDrops" order action, and
+ * TeakDrops shipments (written by the backend to _teakdrops_shipments) shown
  * on the admin order screen, the My Account order view and the completed-order email.
  *
  * HPOS-safe: only uses WC_Order APIs and order hooks, never post meta directly.
@@ -33,7 +33,7 @@ final class OrderIntegration {
 
 	/* ------------------------------------------------------------ helpers */
 
-	/** True when the order has at least one Teak Drops line (SKU prefix IA-, same rule as the backend). */
+	/** True when the order has at least one TeakDrops line (SKU prefix IA-, same rule as the backend). */
 	public static function has_teakdrops_items( WC_Order $order ): bool {
 		foreach ( $order->get_items() as $item ) {
 			$product = is_callable( array( $item, 'get_product' ) ) ? $item->get_product() : null;
@@ -79,7 +79,7 @@ final class OrderIntegration {
 		if ( $order instanceof WC_Order && ! self::has_teakdrops_items( $order ) ) {
 			return $actions;
 		}
-		$actions[ self::ACTION ] = __( 'Resend order to Teak Drops', 'teak-drops' );
+		$actions[ self::ACTION ] = __( 'Resend order to TeakDrops', 'teak-drops' );
 		return $actions;
 	}
 
@@ -91,7 +91,7 @@ final class OrderIntegration {
 		$result = self::resend( $order->get_id() );
 		if ( is_wp_error( $result ) ) {
 			/* translators: %s: error message */
-			$order->add_order_note( sprintf( __( 'Teak Drops resend failed: %s', 'teak-drops' ), $result->get_error_message() ) );
+			$order->add_order_note( sprintf( __( 'TeakDrops resend failed: %s', 'teak-drops' ), $result->get_error_message() ) );
 			Notices::flash( $result->get_error_message(), 'error' );
 			return;
 		}
@@ -106,20 +106,20 @@ final class OrderIntegration {
 
 	public static function result_message( array $result ): string {
 		if ( ! empty( $result['imported'] ) ) {
-			/* translators: %s: Teak Drops order id */
-			return sprintf( __( 'Sent to Teak Drops (Teak Drops order #%s).', 'teak-drops' ), $result['adminOrderID'] );
+			/* translators: %s: TeakDrops order id */
+			return sprintf( __( 'Sent to TeakDrops (TeakDrops order #%s).', 'teak-drops' ), $result['adminOrderID'] );
 		}
 		switch ( $result['reason'] ?? '' ) {
 			case 'already_imported':
-				/* translators: %s: Teak Drops order id */
-				return sprintf( __( 'Already with Teak Drops (Teak Drops order #%s).', 'teak-drops' ), $result['adminOrderID'] ?? '?' );
+				/* translators: %s: TeakDrops order id */
+				return sprintf( __( 'Already with TeakDrops (TeakDrops order #%s).', 'teak-drops' ), $result['adminOrderID'] ?? '?' );
 			case 'in_progress':
-				return __( 'Teak Drops is already importing this order. Try again in a couple of minutes if it does not appear.', 'teak-drops' );
+				return __( 'TeakDrops is already importing this order. Try again in a couple of minutes if it does not appear.', 'teak-drops' );
 			case 'no_teakdrops_products':
-				return __( 'This order has no Teak Drops products.', 'teak-drops' );
+				return __( 'This order has no TeakDrops products.', 'teak-drops' );
 			default:
 				/* translators: %s: reason code */
-				return sprintf( __( 'Not sent to Teak Drops (%s). Only paid orders (Processing, On hold or Completed) are sent.', 'teak-drops' ), $result['reason'] ?? 'unknown' );
+				return sprintf( __( 'Not sent to TeakDrops (%s). Only paid orders (Processing, On hold or Completed) are sent.', 'teak-drops' ), $result['reason'] ?? 'unknown' );
 		}
 	}
 
@@ -134,7 +134,7 @@ final class OrderIntegration {
 		if ( ! $shipments ) {
 			return;
 		}
-		echo '<div class="ob-td-shipments"><h3>' . esc_html__( 'Teak Drops shipments', 'teak-drops' ) . '</h3>';
+		echo '<div class="ob-td-shipments"><h3>' . esc_html__( 'TeakDrops shipments', 'teak-drops' ) . '</h3>';
 		self::render_list( $shipments );
 		echo '</div>';
 	}

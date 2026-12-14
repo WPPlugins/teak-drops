@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:          Teak Drops for WooCommerce
- * Description:          Connect your WooCommerce store to Teak Drops to sell the Teak Drops catalog with automatic product, inventory and order fulfillment sync.
- * Version:              0.2.1
+ * Plugin Name:          TeakDrops for WooCommerce
+ * Description:          Connect your WooCommerce store to TeakDrops to sell the TeakDrops catalog with automatic product, inventory and order fulfillment sync.
+ * Version:              0.2.2
  * Requires at least:    7.0
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TEAK_DROPS_VERSION', '0.2.1' );
+define( 'TEAK_DROPS_VERSION', '0.2.2' );
 define( 'TEAK_DROPS_FILE', __FILE__ );
 define( 'TEAK_DROPS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'TEAK_DROPS_URL', plugin_dir_url( __FILE__ ) );

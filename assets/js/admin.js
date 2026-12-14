@@ -1,4 +1,4 @@
-// Teak Drops admin screens. Loaded only on the plugin's own pages (Menu::enqueue).
+// TeakDrops admin screens. Loaded only on the plugin's own pages (Menu::enqueue).
 (function () {
 	'use strict';
 

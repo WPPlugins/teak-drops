@@ -1,6 +1,6 @@
 <?php
 /**
- * Connection lifecycle with the Teak Drops backend.
+ * Connection lifecycle with the TeakDrops backend.
  *
  *   register()   → backend verifies ownership via /teakdrops/v1/verify, returns site id + secret
  *   wc_auth_url()→ WooCommerce key-grant screen; WC posts keys straight to the backend
@@ -29,7 +29,7 @@ final class Connection {
 	const STATUS_DISABLED     = 'disabled';
 
 	/** Description WooCommerce gives keys created through wc-auth for our app name. */
-	const WC_KEY_DESCRIPTION_PREFIX = 'Teak Drops - API (';
+	const WC_KEY_DESCRIPTION_PREFIX = 'TeakDrops - API (';
 
 	const ADMIN_PAGE = 'teak-drops-connection';
 
@@ -110,7 +110,7 @@ final class Connection {
 		}
 
 		if ( empty( $result['siteId'] ) || empty( $result['siteSecret'] ) ) {
-			$error = new WP_Error( 'bad_response', __( 'Unexpected response from Teak Drops.', 'teak-drops' ) );
+			$error = new WP_Error( 'bad_response', __( 'Unexpected response from TeakDrops.', 'teak-drops' ) );
 			self::record_error( $error );
 			return $error;
 		}
@@ -229,7 +229,7 @@ final class Connection {
 	}
 
 	/**
-	 * Full local reset ("start over"). Best-effort tells Teak Drops to pause this
+	 * Full local reset ("start over"). Best-effort tells TeakDrops to pause this
 	 * site first so the backend isn't left thinking it's active, then wipes all
 	 * local connection state. Backend settings for this URL are kept, so a fresh
 	 * connect from the same URL picks them back up.
@@ -260,7 +260,7 @@ final class Connection {
 		}
 
 		$params = array(
-			'app_name'     => isset( $auth['appName'] ) ? $auth['appName'] : 'Teak Drops',
+			'app_name'     => isset( $auth['appName'] ) ? $auth['appName'] : 'TeakDrops',
 			'scope'        => isset( $auth['scope'] ) ? $auth['scope'] : 'read_write',
 			'user_id'      => $auth['userId'],
 			'return_url'   => admin_url( 'admin.php?page=' . self::ADMIN_PAGE . '&td_wc_auth=1' ),
@@ -283,7 +283,7 @@ final class Connection {
 		return add_query_arg( array_map( 'rawurlencode', $params ), $base );
 	}
 
-	/** Delete WooCommerce REST keys previously granted to Teak Drops on this site. */
+	/** Delete WooCommerce REST keys previously granted to TeakDrops on this site. */
 	public static function revoke_local_keys() {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WC has no API for deleting keys by description.

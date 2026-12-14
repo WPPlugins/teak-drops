@@ -1,4 +1,4 @@
-// Shows only the Materials & Care entries for the selected options. Teak Drops option values end in a
+// Shows only the Materials & Care entries for the selected options. TeakDrops option values end in a
 // material code, e.g. "Natural Teak (TN)". Port of the Shopify td-materials.js for WooCommerce:
 // Woo's variation inputs hold attribute term slugs, so the block ships a slug => name map.
 (() => {

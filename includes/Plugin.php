@@ -51,16 +51,16 @@ final class Plugin {
 			return;
 		}
 		echo '<div class="notice notice-error"><p>' .
-			esc_html__( 'Teak Drops requires WooCommerce to be installed and active.', 'teak-drops' ) .
+			esc_html__( 'TeakDrops requires WooCommerce to be installed and active.', 'teak-drops' ) .
 			'</p></div>';
 	}
 
 	public static function activate() {
-		// Nothing to set up yet. Connection happens from Teak Drops → Connection.
+		// Nothing to set up yet. Connection happens from TeakDrops → Connection.
 	}
 
 	public static function deactivate() {
-		// Tell Teak Drops to pause syncing. Settings are kept on both sides so
+		// Tell TeakDrops to pause syncing. Settings are kept on both sides so
 		// reactivating and reconnecting picks up where the store left off.
 		if ( Connection::is_connected_locally() ) {
 			Connection::disconnect( 'deactivated' );

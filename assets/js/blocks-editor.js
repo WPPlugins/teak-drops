@@ -1,10 +1,10 @@
 /**
- * Teak Drops product details blocks: editor UI.
+ * TeakDrops product details blocks: editor UI.
  *
  * Plain script, no build step. Block metadata is registered in PHP
  * (includes/Storefront/Blocks.php) and the settings schema comes from
  * window.obTdBlocks, so this only supplies edit(). Preview is server-rendered;
- * with no product in context the server falls back to the newest Teak Drops product.
+ * with no product in context the server falls back to the newest TeakDrops product.
  */
 ( function ( wp, schema ) {
 	if ( ! wp || ! schema ) {
@@ -103,7 +103,7 @@
 							return el( c.Placeholder, {
 								icon: 'products',
 								label: schema[ name ].title,
-								instructions: __( 'Nothing to show for this product. It appears on Teak Drops products that have this content.', 'teak-drops' ),
+								instructions: __( 'Nothing to show for this product. It appears on TeakDrops products that have this content.', 'teak-drops' ),
 							} );
 						},
 					} )

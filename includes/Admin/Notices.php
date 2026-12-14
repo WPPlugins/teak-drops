@@ -65,7 +65,7 @@ final class Notices {
 			}
 			printf(
 				'<div class="notice notice-warning is-dismissible"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
-				esc_html__( 'Teak Drops is paused on this site.', 'teak-drops' ),
+				esc_html__( 'TeakDrops is paused on this site.', 'teak-drops' ),
 				esc_html__( 'This site\'s address changed or it is a copy of a connected store, so syncing and order forwarding are blocked.', 'teak-drops' ),
 				esc_url( Menu::page_url() ),
 				esc_html__( 'Resolve', 'teak-drops' )
@@ -82,20 +82,20 @@ final class Notices {
 		$notice = null;
 
 		if ( Connection::STATUS_DISABLED === $status ) {
-			$notice = array( 'error', __( 'Teak Drops has disabled this store. Syncing and order forwarding are stopped. Contact Teak Drops support.', 'teak-drops' ), Connection::ADMIN_PAGE, __( 'Details', 'teak-drops' ) );
+			$notice = array( 'error', __( 'TeakDrops has disabled this store. Syncing and order forwarding are stopped. Contact TeakDrops support.', 'teak-drops' ), Connection::ADMIN_PAGE, __( 'Details', 'teak-drops' ) );
 		} elseif ( Connection::is_ready() && ( empty( $conn['has_keys'] ) || 'invalid' === ( $conn['keys_status'] ?? '' ) ) ) {
-			$notice = array( 'error', __( 'Teak Drops lost access to WooCommerce. Products and tracking can\'t be updated until you reconnect.', 'teak-drops' ), Connection::ADMIN_PAGE, __( 'Reconnect', 'teak-drops' ) );
+			$notice = array( 'error', __( 'TeakDrops lost access to WooCommerce. Products and tracking can\'t be updated until you reconnect.', 'teak-drops' ), Connection::ADMIN_PAGE, __( 'Reconnect', 'teak-drops' ) );
 		} elseif ( ! empty( $conn['require_license'] ) && ! empty( $conn['license']['status'] ) && 'active' !== $conn['license']['status'] ) {
-			$notice = array( 'error', __( 'Your Teak Drops API Key is not active, so syncing is paused.', 'teak-drops' ), Connection::ADMIN_PAGE, __( 'Details', 'teak-drops' ) );
+			$notice = array( 'error', __( 'Your TeakDrops API Key is not active, so syncing is paused.', 'teak-drops' ), Connection::ADMIN_PAGE, __( 'Details', 'teak-drops' ) );
 		} elseif ( Connection::is_ready() && ! empty( $conn['needs_onboarding'] ) && ! self::is_screen( Menu::TOP_SLUG ) ) {
-			$notice = array( 'info', __( 'Finish setting up Teak Drops to import the catalog.', 'teak-drops' ), Menu::TOP_SLUG, __( 'Open setup guide', 'teak-drops' ) );
+			$notice = array( 'info', __( 'Finish setting up TeakDrops to import the catalog.', 'teak-drops' ), Menu::TOP_SLUG, __( 'Open setup guide', 'teak-drops' ) );
 		}
 
 		if ( $notice ) {
 			printf(
 				'<div class="notice notice-%1$s is-dismissible"><p><strong>%2$s</strong> %3$s <a href="%4$s">%5$s</a></p></div>',
 				esc_attr( $notice[0] ),
-				esc_html__( 'Teak Drops:', 'teak-drops' ),
+				esc_html__( 'TeakDrops:', 'teak-drops' ),
 				esc_html( $notice[1] ),
 				esc_url( Menu::page_url( $notice[2] ) ),
 				esc_html( $notice[3] )
@@ -103,7 +103,7 @@ final class Notices {
 		}
 	}
 
-	/** Plugins, WooCommerce and Teak Drops screens only (used for the clone-safe warning). */
+	/** Plugins, WooCommerce and TeakDrops screens only (used for the clone-safe warning). */
 	private static function is_state_screen(): bool {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( ! $screen ) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Teak Drops → Dashboard.
+ * TeakDrops → Dashboard.
  *
  * Not ready: setup checklist pointing at the Connection page.
  * Ready: connection health, catalog counts, sync + media status, quick links.
@@ -29,7 +29,7 @@ final class DashboardPage {
 
 		Connection::maybe_refresh();
 
-		echo '<div class="wrap ob-td"><h1>' . esc_html__( 'Teak Drops', 'teak-drops' ) . '</h1>';
+		echo '<div class="wrap ob-td"><h1>' . esc_html__( 'TeakDrops', 'teak-drops' ) . '</h1>';
 
 		if ( Connection::is_ready() ) {
 			self::render_ready();
@@ -46,12 +46,12 @@ final class DashboardPage {
 		$status = Connection::status();
 		$conn   = Options::connection();
 
-		echo '<div class="ob-td-card"><h2>' . esc_html__( 'Finish setting up Teak Drops', 'teak-drops' ) . '</h2>';
+		echo '<div class="ob-td-card"><h2>' . esc_html__( 'Finish setting up TeakDrops', 'teak-drops' ) . '</h2>';
 
 		if ( Connection::is_clone() ) {
 			echo '<p class="ob-td-bad">' . esc_html__( 'This site\'s URL changed since it was connected. Syncing is paused until you confirm on the Connection page.', 'teak-drops' ) . '</p>';
 		} elseif ( Connection::STATUS_DISABLED === $status ) {
-			echo '<p class="ob-td-bad">' . esc_html__( 'Teak Drops has disabled this store. Contact Teak Drops support.', 'teak-drops' ) . '</p>';
+			echo '<p class="ob-td-bad">' . esc_html__( 'TeakDrops has disabled this store. Contact TeakDrops support.', 'teak-drops' ) . '</p>';
 		} elseif ( Connection::STATUS_DISCONNECTED === $status ) {
 			echo '<p>' . esc_html__( 'This store is disconnected. Reconnect to resume syncing.', 'teak-drops' ) . '</p>';
 		}
@@ -61,8 +61,8 @@ final class DashboardPage {
 		$keys       = ! empty( $conn['has_keys'] ) || Connection::STATUS_ACTIVE === $status;
 
 		echo '<ol class="ob-td-steps">';
-		self::step( $registered, __( 'Register this store with Teak Drops (API Key)', 'teak-drops' ) );
-		self::step( $approved, __( 'Approval by Teak Drops', 'teak-drops' ) );
+		self::step( $registered, __( 'Register this store with TeakDrops (API Key)', 'teak-drops' ) );
+		self::step( $approved, __( 'Approval by TeakDrops', 'teak-drops' ) );
 		self::step( $keys, __( 'Grant WooCommerce API access', 'teak-drops' ) );
 		self::step( false, __( 'Sync categories, tags and products', 'teak-drops' ) );
 		echo '</ol>';
@@ -72,7 +72,7 @@ final class DashboardPage {
 		}
 
 		echo '<p><a class="button button-primary" href="' . esc_url( Menu::page_url() ) . '">' . esc_html__( 'Go to Connection', 'teak-drops' ) . '</a></p>';
-		echo '<p class="description">' . esc_html__( 'Reports and Help work without a connection. Product, category and order sync pages need a connected Teak Drops API Key.', 'teak-drops' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Reports and Help work without a connection. Product, category and order sync pages need a connected TeakDrops API Key.', 'teak-drops' ) . '</p>';
 		echo '</div>';
 	}
 
@@ -109,7 +109,7 @@ final class DashboardPage {
 			$issues[] = $api_er;
 		}
 		if ( empty( $conn['has_keys'] ) ) {
-			$issues[] = __( 'WooCommerce API keys are missing. Teak Drops cannot push products until access is granted again.', 'teak-drops' );
+			$issues[] = __( 'WooCommerce API keys are missing. TeakDrops cannot push products until access is granted again.', 'teak-drops' );
 		}
 		if ( ! empty( $conn['license']['status'] ) && 'active' !== $conn['license']['status'] ) {
 			$issues[] = sprintf( /* translators: %s: license status */ __( 'API Key is %s.', 'teak-drops' ), (string) $conn['license']['status'] );
@@ -127,7 +127,7 @@ final class DashboardPage {
 			? false === ( $whoami['settings']['needsOnboarding'] ?? true )
 			: empty( $conn['needs_onboarding'] );
 		if ( 0 === $total && $imported ) {
-			$issues[] = __( 'No Teak Drops products in this store yet. Run a full product sync.', 'teak-drops' );
+			$issues[] = __( 'No TeakDrops products in this store yet. Run a full product sync.', 'teak-drops' );
 		}
 
 		if ( $issues ) {
@@ -144,7 +144,7 @@ final class DashboardPage {
 
 		// Stat tiles.
 		echo '<div class="ob-td-stats">';
-		self::stat( __( 'Teak Drops products', 'teak-drops' ), number_format_i18n( $total ), admin_url( 'edit.php?post_type=product' ) );
+		self::stat( __( 'TeakDrops products', 'teak-drops' ), number_format_i18n( $total ), admin_url( 'edit.php?post_type=product' ) );
 		self::stat( __( 'Published', 'teak-drops' ), number_format_i18n( $counts['publish'] ?? 0 ) );
 		self::stat( __( 'Draft / discontinued', 'teak-drops' ), number_format_i18n( ( $counts['draft'] ?? 0 ) + ( $counts['pending'] ?? 0 ) + ( $counts['private'] ?? 0 ) ) );
 		self::stat( __( 'Waiting for images', 'teak-drops' ), number_format_i18n( $pending ), Menu::page_url( ProductsPage::SLUG ) );
@@ -168,7 +168,7 @@ final class DashboardPage {
 		$sync_mode = $sync['product']['syncProducts'] ?? 'all';
 		$mode      = 'select' === $sync_mode
 			? __( 'Only selected products', 'teak-drops' )
-			: ( 'category' === $sync_mode ? __( 'Only selected categories', 'teak-drops' ) : __( 'All Teak Drops products', 'teak-drops' ) );
+			: ( 'category' === $sync_mode ? __( 'Only selected categories', 'teak-drops' ) : __( 'All TeakDrops products', 'teak-drops' ) );
 		self::row( __( 'Products synced', 'teak-drops' ), esc_html( $mode ) );
 		self::row( __( 'Media sync', 'teak-drops' ), $media['paused'] ? '<span class="ob-td-bad">' . esc_html__( 'Paused', 'teak-drops' ) . '</span>' : esc_html__( 'Running', 'teak-drops' ) );
 		echo '</tbody></table></div>';
@@ -202,8 +202,8 @@ final class DashboardPage {
 		$details    = $imported || ! empty( $sync['product'] );
 
 		$steps = array(
-			array( $categories, __( 'Sync categories', 'teak-drops' ), __( 'Creates the Teak Drops product categories.', 'teak-drops' ), TaxonomySyncPage::CATEGORIES ),
-			array( $tags, __( 'Sync tags', 'teak-drops' ), __( 'Teak Drops collections become product tags.', 'teak-drops' ), TaxonomySyncPage::TAGS ),
+			array( $categories, __( 'Sync categories', 'teak-drops' ), __( 'Creates the TeakDrops product categories.', 'teak-drops' ), TaxonomySyncPage::CATEGORIES ),
+			array( $tags, __( 'Sync tags', 'teak-drops' ), __( 'TeakDrops collections become product tags.', 'teak-drops' ), TaxonomySyncPage::TAGS ),
 			array( $details, __( 'Choose product settings', 'teak-drops' ), __( 'Pick which fields stay synced and how product details are shown, then save.', 'teak-drops' ), ProductsPage::SLUG ),
 			array( $imported, __( 'Run the first product sync', 'teak-drops' ), __( 'Imports the catalog. The nightly sync starts after this.', 'teak-drops' ), ProductsPage::SLUG ),
 		);
@@ -233,7 +233,7 @@ final class DashboardPage {
 		echo '</ol></div>';
 	}
 
-	/** Local Teak Drops product counts keyed by post_status. */
+	/** Local TeakDrops product counts keyed by post_status. */
 	private static function product_counts(): array {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery

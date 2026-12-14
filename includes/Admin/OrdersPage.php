@@ -1,9 +1,9 @@
 <?php
 /**
- * Teak Drops → Orders.
+ * TeakDrops → Orders.
  *
- * Orders this site has sent to Teak Drops (from the backend's order map),
- * with their Teak Drops status, tracking and any import error, plus a
+ * Orders this site has sent to TeakDrops (from the backend's order map),
+ * with their TeakDrops status, tracking and any import error, plus a
  * "Resend" button per row and a "send by order number" form.
  *
  * @package Teak_Drops
@@ -20,7 +20,7 @@ final class OrdersPage {
 
 	const SLUG = 'teak-drops-orders';
 
-	// BigCommerce order status ids used by the Teak Drops admin store.
+	// BigCommerce order status ids used by the TeakDrops admin store.
 	const STATUSES = array(
 		0  => 'Incomplete',
 		1  => 'Pending',
@@ -44,7 +44,7 @@ final class OrdersPage {
 	}
 
 	public static function register( string $parent ) {
-		add_submenu_page( $parent, __( 'Teak Drops Orders', 'teak-drops' ), __( 'Orders', 'teak-drops' ), Menu::CAPABILITY, self::SLUG, array( __CLASS__, 'render' ) );
+		add_submenu_page( $parent, __( 'TeakDrops Orders', 'teak-drops' ), __( 'Orders', 'teak-drops' ), Menu::CAPABILITY, self::SLUG, array( __CLASS__, 'render' ) );
 	}
 
 	public static function render() {
@@ -58,7 +58,7 @@ final class OrdersPage {
 			return;
 		}
 
-		echo '<p class="description">' . esc_html__( 'Paid orders that contain Teak Drops products are sent automatically. Tracking is added to the order and the customer is notified when Teak Drops ships.', 'teak-drops' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Paid orders that contain TeakDrops products are sent automatically. Tracking is added to the order and the customer is notified when TeakDrops ships.', 'teak-drops' ) . '</p>';
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ob-td-inline-form">';
 		echo '<input type="hidden" name="action" value="teak_drops_resend_order" />';
@@ -78,8 +78,8 @@ final class OrdersPage {
 		echo '<table class="wp-list-table widefat fixed striped"><thead><tr>';
 		echo '<th>' . esc_html__( 'Order', 'teak-drops' ) . '</th>';
 		echo '<th>' . esc_html__( 'Sent', 'teak-drops' ) . '</th>';
-		echo '<th>' . esc_html__( 'Teak Drops order', 'teak-drops' ) . '</th>';
-		echo '<th>' . esc_html__( 'Teak Drops status', 'teak-drops' ) . '</th>';
+		echo '<th>' . esc_html__( 'TeakDrops order', 'teak-drops' ) . '</th>';
+		echo '<th>' . esc_html__( 'TeakDrops status', 'teak-drops' ) . '</th>';
 		echo '<th>' . esc_html__( 'Tracking', 'teak-drops' ) . '</th>';
 		echo '<th style="width:110px"></th>';
 		echo '</tr></thead><tbody>';

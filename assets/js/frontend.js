@@ -1,1 +1,1 @@
-/* Teak Drops frontend scripts */
+/* TeakDrops frontend scripts */

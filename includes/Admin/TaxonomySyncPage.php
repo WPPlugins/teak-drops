@@ -1,6 +1,6 @@
 <?php
 /**
- * Teak Drops → Sync Categories / Sync Tags.
+ * TeakDrops → Sync Categories / Sync Tags.
  *
  * The backend pushes Indo categories to product_cat and Indo collections to
  * product_tag; this page only stores field toggles and triggers the push.
@@ -170,7 +170,7 @@ final class TaxonomySyncPage {
 
 		echo '<div class="ob-td-card"><h2>' . esc_html__( 'Sync now', 'teak-drops' ) . '</h2>';
 		/* translators: %d: number of mapped terms */
-		echo '<p>' . esc_html( sprintf( __( '%d terms linked to Teak Drops.', 'teak-drops' ), $mapped ) ) . '</p>';
+		echo '<p>' . esc_html( sprintf( __( '%d terms linked to TeakDrops.', 'teak-drops' ), $mapped ) ) . '</p>';
 		self::form_open( 'tax_sync', $slug );
 		submit_button( __( 'Sync all', 'teak-drops' ), 'primary', 'submit', false, $running ? array( 'disabled' => 'disabled' ) : null );
 		echo '</form></div>';

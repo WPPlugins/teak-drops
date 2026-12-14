@@ -1,6 +1,6 @@
 <?php
 /**
- * Teak Drops admin menu + form handlers.
+ * TeakDrops admin menu + form handlers.
  *
  * @package Teak_Drops
  */
@@ -35,8 +35,8 @@ final class Menu {
 
 	public static function register() {
 		add_menu_page(
-			__( 'Teak Drops', 'teak-drops' ),
-			__( 'Teak Drops', 'teak-drops' ),
+			__( 'TeakDrops', 'teak-drops' ),
+			__( 'TeakDrops', 'teak-drops' ),
 			self::CAPABILITY,
 			self::TOP_SLUG,
 			array( DashboardPage::class, 'render' ),
@@ -46,7 +46,7 @@ final class Menu {
 
 		add_submenu_page(
 			self::TOP_SLUG,
-			__( 'Teak Drops Dashboard', 'teak-drops' ),
+			__( 'TeakDrops Dashboard', 'teak-drops' ),
 			__( 'Dashboard', 'teak-drops' ),
 			self::CAPABILITY,
 			self::TOP_SLUG,
@@ -55,14 +55,14 @@ final class Menu {
 
 		add_submenu_page(
 			self::TOP_SLUG,
-			__( 'Teak Drops Connection', 'teak-drops' ),
+			__( 'TeakDrops Connection', 'teak-drops' ),
 			__( 'Connection', 'teak-drops' ),
 			self::CAPABILITY,
 			Connection::ADMIN_PAGE,
 			array( ConnectionPage::class, 'render' )
 		);
 
-		// Always registered. Pages that need the Teak Drops service show a
+		// Always registered. Pages that need the TeakDrops service show a
 		// connect notice instead of their content until the store is connected;
 		// Reports and Help work from local data and need no connection.
 		TaxonomySyncPage::register( self::TOP_SLUG );
@@ -93,7 +93,7 @@ final class Menu {
 	}
 
 	/**
-	 * For pages whose content comes from the Teak Drops service. Prints a
+	 * For pages whose content comes from the TeakDrops service. Prints a
 	 * connect notice and returns true when the store is not connected yet.
 	 */
 	public static function render_connect_notice(): bool {
@@ -101,7 +101,7 @@ final class Menu {
 			return false;
 		}
 		echo '<div class="notice notice-info inline"><p>' .
-			esc_html__( 'Connect your Teak Drops API Key to use this feature. It loads catalog and order data from the Teak Drops service.', 'teak-drops' ) .
+			esc_html__( 'Connect your TeakDrops API Key to use this feature. It loads catalog and order data from the TeakDrops service.', 'teak-drops' ) .
 			' <a href="' . esc_url( self::page_url() ) . '">' . esc_html__( 'Go to Connection', 'teak-drops' ) . '</a></p></div>';
 		return true;
 	}

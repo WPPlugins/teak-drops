@@ -1,6 +1,6 @@
 <?php
 /**
- * Media worker for Teak Drops products.
+ * Media worker for TeakDrops products.
  *
  * The backend never sends images[].src (Woo would re-download and duplicate
  * them on every update). It writes `_teakdrops_media` (ordered list of

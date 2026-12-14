@@ -14,7 +14,7 @@ final class Options {
 	/** Connection state array (site id, status, connected URL, last error…). */
 	const CONNECTION = 'teak_drops_connection';
 
-	/** Per-site secret shared with the Teak Drops backend. Never sent to the browser. */
+	/** Per-site secret shared with the TeakDrops backend. Never sent to the browser. */
 	const SECRET = 'teak_drops_site_secret';
 
 	/** One-time token used while the backend verifies site ownership. */

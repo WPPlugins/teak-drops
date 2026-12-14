@@ -78,8 +78,8 @@ final class Blocks {
 		register_block_pattern(
 			'teakdrops/product-details',
 			array(
-				'title'       => __( 'Teak Drops product details', 'teak-drops' ),
-				'description' => __( 'Specs, technical shots, materials and features for a Teak Drops product.', 'teak-drops' ),
+				'title'       => __( 'TeakDrops product details', 'teak-drops' ),
+				'description' => __( 'Specs, technical shots, materials and features for a TeakDrops product.', 'teak-drops' ),
 				'categories'  => array( 'woo-commerce' ),
 				'blockTypes'  => array( 'core/post-content' ),
 				'content'     => "<!-- wp:teakdrops/specs /-->\n<!-- wp:teakdrops/technical /-->\n<!-- wp:teakdrops/materials /-->\n<!-- wp:teakdrops/features /-->",
@@ -90,7 +90,7 @@ final class Blocks {
 	public static function category( array $categories ): array {
 		$categories[] = array(
 			'slug'  => self::CATEGORY,
-			'title' => __( 'Teak Drops', 'teak-drops' ),
+			'title' => __( 'TeakDrops', 'teak-drops' ),
 		);
 		return $categories;
 	}
