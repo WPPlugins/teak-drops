@@ -1,0 +1,311 @@
+/* Teak Drops product details blocks and shortcodes. Port of the Shopify teakdrops-pdp
+   extension stylesheet (itself a port of the BigCommerce theme). Fonts and text colour come
+   from the theme; only the Teak Drops accents are set here. */
+
+.td-block {
+  --td-stripe-1: #F4F3F1;
+  --td-stripe-2: #E9E7E4;
+  --td-border: #E9E7E4;
+  --td-accent: #383633;
+  --td-gap: 15px;
+  margin-block: 40px;
+}
+
+.td-block img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Lazy images (Details::img()): placeholder colour until the file is fully loaded, then fade in.
+   Hidden state applies only once td-img.js adds .td-js, so images stay visible without JavaScript. */
+.td-img {
+  transition: opacity 300ms ease;
+}
+
+.td-js .td-img:not(.td-img--loaded) {
+  opacity: 0;
+}
+
+/* While loading: a shimmer sweeps across the placeholder and a spinner sits in the middle, so a big
+   empty box reads as "image coming" rather than a gap in the page */
+.td-js .td-row__media:has(.td-img:not(.td-img--loaded)),
+.td-js .td-features__slide:has(.td-img:not(.td-img--loaded)),
+.td-js .td-material__image:has(.td-img:not(.td-img--loaded)) {
+  position: relative;
+  overflow: hidden;
+  background: var(--td-stripe-1);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.04), inset 0 2px 12px rgb(0 0 0 / 0.06);
+}
+
+.td-js .td-row__media:has(.td-img:not(.td-img--loaded))::before,
+.td-js .td-features__slide:has(.td-img:not(.td-img--loaded))::before,
+.td-js .td-material__image:has(.td-img:not(.td-img--loaded))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.55) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: td-shimmer 1.4s ease-in-out infinite;
+}
+
+.td-js .td-row__media:has(.td-img:not(.td-img--loaded))::after,
+.td-js .td-features__slide:has(.td-img:not(.td-img--loaded))::after,
+.td-js .td-material__image:has(.td-img:not(.td-img--loaded))::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 1.5px solid transparent;
+  border-top-color: var(--td-accent);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: td-spin 1.2s linear infinite;
+}
+
+@keyframes td-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@keyframes td-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .td-img {
+    transition: none;
+  }
+
+  .td-row__media::before,
+  .td-features__slide::before,
+  .td-material__image::before {
+    display: none;
+  }
+
+  .td-row__media::after,
+  .td-features__slide::after,
+  .td-material__image::after {
+    animation-duration: 2s;
+  }
+}
+
+.td-heading {
+  margin: 0 0 var(--td-gap);
+}
+
+/* Image + text rows (specs and technical) */
+.td-row {
+  display: grid;
+  gap: 25px;
+  align-items: start;
+  margin-bottom: 60px;
+}
+
+.td-row:last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .td-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .td-row--top {
+    align-items: start;
+  }
+
+  .td-row--single {
+    grid-template-columns: 1fr;
+  }
+
+  .td-row--media-right .td-row__media {
+    order: 2;
+  }
+}
+
+.td-row__text > :first-child {
+  margin-top: 0;
+}
+
+.td-row__media img {
+  width: 100%;
+}
+
+/* Specifications */
+.td-specs__lifestyle {
+  margin-bottom: 30px;
+}
+
+.td-spec-table__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--td-gap);
+  padding: var(--td-gap);
+  background: var(--td-stripe-1);
+  color: var(--td-spec-text, inherit);
+}
+
+.td-spec-table__row:nth-child(even) {
+  background: var(--td-stripe-2);
+  color: var(--td-spec-text-2, var(--td-spec-text, inherit));
+}
+
+.td-spec-table__row dt,
+.td-spec-table__row dd {
+  margin: 0;
+}
+
+/* Materials & Care */
+.td-materials__list {
+  display: grid;
+  gap: calc(var(--td-gap) * 2);
+}
+
+.td-material {
+  display: grid;
+  gap: var(--td-gap);
+  padding-bottom: calc(var(--td-gap) * 2);
+  border-bottom: 1px solid var(--td-border);
+}
+
+.td-material:last-child {
+  border-bottom: none;
+}
+
+.td-material[hidden] {
+  display: none;
+}
+
+.td-material__image {
+  width: 50%;
+}
+
+.td-material__image img {
+  box-sizing: border-box;
+  width: 100%;
+  border: var(--td-material-image-border, none);
+  object-fit: contain;
+  object-position: center top;
+}
+
+.td-material__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--td-gap);
+}
+
+.td-material__content h3,
+.td-material__content p {
+  margin: 0;
+}
+
+.td-material__attributes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.td-material__attributes li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding-block: calc(var(--td-gap) / 2);
+  border-bottom: 1px solid var(--td-border);
+}
+
+@media screen and (min-width: 750px) {
+  .td-material {
+    grid-template-columns: 300px 1fr;
+    border-bottom: none;
+  }
+
+  .td-material__image {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .td-material__image img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .td-material__attributes li {
+    display: flex;
+    border-bottom: none;
+  }
+}
+
+/* Product Features slideshow: CSS scroll-snap, dots driven by td-features.js */
+.td-features {
+  text-align: center;
+}
+
+.td-features__sub {
+  margin: 0 0 25px;
+}
+
+.td-features__track {
+  --td-slides: 1;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--td-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.td-features__track::-webkit-scrollbar {
+  display: none;
+}
+
+@media screen and (min-width: 750px) {
+  .td-features__track {
+    grid-auto-columns: calc((100% - (var(--td-slides) - 1) * var(--td-gap)) / var(--td-slides));
+  }
+}
+
+.td-features__slide {
+  scroll-snap-align: start;
+}
+
+.td-features__slide img {
+  width: 100%;
+}
+
+.td-features__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.td-features__dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--td-stripe-2);
+  cursor: pointer;
+}
+
+.td-features__dots button[aria-current="true"] {
+  background: var(--td-accent);
+}
+
+/* Availability */
+.td-availability {
+  margin-block: 10px;
+  padding: 10px var(--td-gap);
+  background: var(--td-stripe-1);
+  border-left: 3px solid var(--td-accent);
+}
+

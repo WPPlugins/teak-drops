@@ -1,0 +1,101 @@
+.ob-td .ob-td-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	max-width: 760px;
+	margin: 16px 0;
+	padding: 4px 20px 16px;
+}
+
+.ob-td .ob-td-card h2 {
+	margin-top: 16px;
+}
+
+.ob-td .ob-td-card h3 {
+	margin: 20px 0 4px;
+}
+
+.ob-td .ob-td-table {
+	margin: 12px 0;
+}
+
+.ob-td .ob-td-table th {
+	width: 180px;
+}
+
+.ob-td .ob-td-inline {
+	display: inline-block;
+	margin-right: 8px;
+}
+
+.ob-td .ob-td-actions .button {
+	margin-top: 4px;
+}
+
+.ob-td .ob-td-status {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	font-weight: 600;
+}
+
+.ob-td .ob-td-status--active { background: #d1f0d6; color: #0a5c17; }
+.ob-td .ob-td-status--pending,
+.ob-td .ob-td-status--approved { background: #fcf0d1; color: #6b4b00; }
+.ob-td .ob-td-status--disconnected,
+.ob-td .ob-td-status--disabled { background: #f9d8d8; color: #8a1f1f; }
+
+.ob-td .ob-td-ok { color: #0a5c17; font-weight: 600; }
+.ob-td .ob-td-bad { color: #b32d2e; font-weight: 600; }
+
+.ob-td .ob-td-error {
+	max-width: 760px;
+	border-left: 4px solid #d63638;
+	background: #fff;
+	padding: 8px 12px;
+	margin: 12px 0;
+}
+
+.ob-td .ob-td-disclosure {
+	max-width: 760px;
+	margin: 12px 0;
+	color: #50575e;
+}
+
+.ob-td .ob-td-disclosure pre {
+	background: #f6f7f7;
+	padding: 8px;
+	overflow: auto;
+}
+
+/* Dashboard */
+.ob-td .ob-td-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px;
+	max-width: 800px;
+	margin: 16px 0;
+}
+.ob-td .ob-td-stat {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 12px 16px;
+}
+.ob-td .ob-td-stat-value { display: block; font-size: 28px; font-weight: 600; line-height: 1.2; }
+.ob-td .ob-td-stat-label { color: #50575e; }
+.ob-td .ob-td-attention { max-width: 760px; }
+.ob-td .ob-td-attention ul { list-style: disc; margin-left: 20px; }
+.ob-td .ob-td-quick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.ob-td .ob-td-quick form { margin: 0; }
+.ob-td .ob-td-steps { list-style: none; margin: 12px 0; }
+.ob-td .ob-td-steps li { margin: 6px 0; color: #50575e; }
+.ob-td .ob-td-steps li.is-done { color: #0a5c17; }
+.ob-td .ob-td-step-mark { display: inline-block; width: 1.2em; font-weight: 600; }
+.ob-td .ob-td-guide { max-width: 760px; }
+.ob-td .ob-td-guide .ob-td-steps li { margin: 10px 0; }
+.ob-td .ob-td-guide .ob-td-steps li.is-next { color: #1d2327; }
+.ob-td .ob-td-guide .ob-td-steps li.is-locked { opacity: .6; }
+.ob-td .ob-td-guide .button-small { margin-left: 8px; vertical-align: middle; }
+.ob-td-help .ob-td-card { max-width: 760px; }
